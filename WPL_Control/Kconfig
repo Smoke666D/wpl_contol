@@ -1,0 +1,13 @@
+choice VEHICLE_TYPE
+	prompt "Target vehicle configuration"
+	default VEHICLE_8WD
+
+config VEHICLE_WPL
+	bool "WPL 4x4 (DRV8871 + Servo)"
+
+config VEHICLE_8WD
+	bool "8WD Tank (4x MX1919)"
+
+endchoice
+
+source "Kconfig.zephyr"

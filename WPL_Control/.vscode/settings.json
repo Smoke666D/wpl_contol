@@ -1,0 +1,15 @@
+{
+  "zephyr-workbench.build.configurations": [
+    {
+      "name": "primary",
+      "board": "esp32c3_supermini",
+      "active": "true"
+    }
+  ],
+  "zephyr-workbench.westWorkspace": "${workspaceFolder}/../../../Users/smoke/Documents/zephyrproject1",
+  "zephyr-workbench.toolchain": "zephyr",
+  "zephyr-workbench.sdk": "${workspaceFolder}/../../../zephyr/toochan/zephyr-sdk-1.0.1",
+  "zephyr-workbench.intellisense.provider": "cpptools",
+  "cmake.configureOnOpen": false,
+  "cmake.enableAutomaticKitScan": false
+}

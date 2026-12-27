@@ -1,0 +1,62 @@
+#include <zephyr/dt-bindings/pwm/pwm.h>
+#include <zephyr/dt-bindings/pinctrl/esp32c3-pinctrl.h>
+
+/ {
+	zephyr,user {
+		pwms = <&ledc0 0 PWM_USEC(500) PWM_POLARITY_NORMAL>,
+		       <&ledc0 1 PWM_USEC(500) PWM_POLARITY_NORMAL>,
+		       <&ledc0 2 PWM_USEC(500) PWM_POLARITY_NORMAL>,
+		       <&ledc0 3 PWM_USEC(500) PWM_POLARITY_NORMAL>;
+		pwm-names = "fl_pwm", "rl_pwm", "fr_pwm", "rr_pwm";
+
+		fl-dir-gpios = <&gpio0 0 GPIO_ACTIVE_HIGH>;
+		rl-dir-gpios = <&gpio0 1 GPIO_ACTIVE_HIGH>;
+		fr-dir-gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
+		rr-dir-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+	};
+};
+
+&spi2 {
+	status = "disabled";
+};
+
+&i2c0 {
+	status = "disabled";
+};
+
+&pinctrl {
+	ledc0_8wd: ledc0_8wd {
+		group1 {
+			pinmux = <LEDC_CH0_GPIO6>,
+				 <LEDC_CH1_GPIO7>,
+				 <LEDC_CH2_GPIO10>,
+				 <LEDC_CH3_GPIO5>;
+			output-enable;
+		};
+	};
+};
+
+&ledc0 {
+	pinctrl-0 = <&ledc0_8wd>;
+	pinctrl-names = "default";
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel0@0 {
+		reg = <0x0>;
+		timer = <0>;
+	};
+	channel1@1 {
+		reg = <0x1>;
+		timer = <0>;
+	};
+	channel2@2 {
+		reg = <0x2>;
+		timer = <0>;
+	};
+	channel3@3 {
+		reg = <0x3>;
+		timer = <0>;
+	};
+};
