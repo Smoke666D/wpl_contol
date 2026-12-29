@@ -5,6 +5,7 @@
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/logging/log.h>
 
+#include "battery.h"
 #include "chassis.h"
 #include "radio.h"
 
@@ -51,6 +52,11 @@ int main(void)
 		return err;
 	}
 
+	err = battery_init();
+	if (err) {
+		LOG_WRN("Battery init failed (err %d), continuing without ADC", err);
+	}
+
 	if (!gpio_is_ready_dt(&status_led)) {
 		LOG_ERR("LED GPIO not ready");
 		return -ENODEV;
@@ -67,6 +73,12 @@ int main(void)
 			gpio_pin_toggle_dt(&status_led);
 			k_sleep(K_MSEC(300));
 		} else {
+			uint16_t vbat_mv = 0;
+			if (battery_read_mv(&vbat_mv) == 0) {
+				LOG_INF("VBAT: %u.%02u V (%u mV)",
+					vbat_mv / 1000U, (vbat_mv % 1000U) / 10U, vbat_mv);
+				radio_send_telemetry(vbat_mv, 0);
+			}
 			chassis_log_status();
 			k_sleep(K_MSEC(500));
 		}

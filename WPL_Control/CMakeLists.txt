@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.20.0)
 
-set(VEHICLE "wpl" CACHE STRING "Target vehicle: wpl or 8wd")
+set(VEHICLE "8wd" CACHE STRING "Target vehicle: wpl or 8wd")
 
 if(VEHICLE STREQUAL "8wd")
 	set(EXTRA_CONF_FILE "${CMAKE_CURRENT_SOURCE_DIR}/variants/8wd.conf")
@@ -18,6 +18,7 @@ project(wpl_rc)
 target_sources(app PRIVATE
 	src/main.c
 	src/radio.c
+	src/battery.c
 )
 
 target_sources_ifdef(CONFIG_VEHICLE_WPL app PRIVATE

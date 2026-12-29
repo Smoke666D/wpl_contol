@@ -2,6 +2,14 @@
 #include <zephyr/dt-bindings/pinctrl/esp32c3-pinctrl.h>
 
 / {
+
+	vbatt: vbatt {
+		compatible = "voltage-divider";
+		io-channels = <&adc0 4>;
+		output-ohms = <33000>;
+		full-ohms = <(100000 + 33000)>;
+	};
+
 	zephyr,user {
 		pwms = <&ledc0 0 PWM_USEC(500) PWM_POLARITY_NORMAL>,
 		       <&ledc0 1 PWM_USEC(500) PWM_POLARITY_NORMAL>,
@@ -9,10 +17,11 @@
 		       <&ledc0 3 PWM_USEC(500) PWM_POLARITY_NORMAL>;
 		pwm-names = "fl_pwm", "rl_pwm", "fr_pwm", "rr_pwm";
 
+		rr-dir-gpios = <&gpio0 20 GPIO_ACTIVE_HIGH>;
 		fl-dir-gpios = <&gpio0 0 GPIO_ACTIVE_HIGH>;
 		rl-dir-gpios = <&gpio0 1 GPIO_ACTIVE_HIGH>;
 		fr-dir-gpios = <&gpio0 3 GPIO_ACTIVE_HIGH>;
-		rr-dir-gpios = <&gpio0 4 GPIO_ACTIVE_HIGH>;
+
 	};
 };
 
@@ -34,6 +43,10 @@
 			output-enable;
 		};
 	};
+};
+
+&uart0 {
+	status = "disabled";
 };
 
 &ledc0 {
@@ -58,5 +71,19 @@
 	channel3@3 {
 		reg = <0x3>;
 		timer = <0>;
+	};
+};
+
+&adc0 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	channel@4 {
+		reg = <4>;
+		zephyr,gain = "ADC_GAIN_1_4";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,resolution = <12>;
 	};
 };

@@ -92,7 +92,8 @@ static void ramp_work_handler(struct k_work *work)
 
 	k_mutex_lock(&qm_lock, K_FOREVER);
 
-	for (int i = 0; i < MOTOR_COUNT; i++) {
+	for (int i = 0; i < MOTOR_COUNT; i++) 
+	{
 		if (hold_ticks[i] > 0) {
 			hold_ticks[i]--;
 			applied_val[i] = 0;
@@ -124,7 +125,8 @@ static void ramp_work_handler(struct k_work *work)
 
 	k_mutex_unlock(&qm_lock);
 
-	if (need_more) {
+	if (need_more) 
+	{
 		k_work_schedule(&ramp_work, K_MSEC(RAMP_PERIOD_MS));
 	}
 }
